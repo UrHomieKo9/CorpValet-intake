@@ -69,7 +69,7 @@ Visit **http://127.0.0.1:8000** for the intake form and
 **http://127.0.0.1:8000/admin** for the dashboard.
 
 The SQLite database (`corpvalet.db`) and the `generated_docs/` /
-`sent_emails/` folders are created automatically on first run — nothing
+`sent_emails/` folders are created automatically on first run, nothing
 else to set up.
 
 ## How it works
