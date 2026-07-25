@@ -5,7 +5,7 @@ CorpValet IT & Automation Intern assessment.
 
 When a client submits the intake form, the app saves the entry to a
 database, generates a Word confirmation document, and sends (or simulates)
-a confirmation email — all in one request.
+a confirmation email, all in one request.
 
 ## Tech stack
 
@@ -74,22 +74,22 @@ else to set up.
 
 ## How it works
 
-1. **Intake form** (`/`) — collects Full Name, Email, Business Name, Entity
+1. **Intake form:** (`/`)  collects Full Name, Email, Business Name, Entity
    Type, State of Formation, and Registered Agent Required. Every field is
    required; the email must be a valid format. Validation runs both
-   client-side (instant feedback) and server-side (the source of truth —
+   client-side (instant feedback) and server-side (the source of truth,
    the client-side check is only ever a convenience).
 2. **On submit** (`POST /submit`):
    - Invalid submissions re-render the form with inline errors and the
      user's entries preserved (nothing is lost).
    - Valid submissions are saved to SQLite, a Word confirmation document is
      generated with `python-docx`, and a confirmation email is sent.
-3. **Email simulation** — if `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` /
+3. **Email simulation:** if `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` /
    `SMTP_PASSWORD` aren't set (or the live send fails for any reason), the
    exact email that would have been sent is written to
    `sent_emails/email_<id>.txt` instead, so the workflow is fully
    demonstrable without needing real credentials.
-4. **Admin dashboard** (`/admin`) — lists every submission with Business
+4. **Admin dashboard** (`/admin`) : lists every submission with Business
    Name, Client Name, Entity Type, State, and Submission Date, plus a link
    to redownload each generated document.
 
@@ -97,5 +97,5 @@ else to set up.
 
 - `corpvalet.db`, `generated_docs/*.docx`, and `sent_emails/*.txt` are
   gitignored since they're runtime output, not source.
-- No real client data is included in this repo — the dashboard is empty
+- No real client data is included in this repo, the dashboard is empty
   until you submit the form yourself.
