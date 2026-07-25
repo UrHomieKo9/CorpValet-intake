@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Client Intake — CorpValet{% endblock %}
+
+{% block content %}
+<div class="ledger-card">
+  <p class="eyebrow">New Client Intake</p>
+  <h1 class="ledger-card__title">Start your business formation</h1>
+  <p class="ledger-card__lede">
+    Tell us about the business you're forming. We'll confirm receipt by email
+    and follow up within 1–2 business days.
+  </p>
+
+  <form action="/submit" method="post" novalidate id="intake-form">
+    <div class="field {% if errors.full_name %}field--error{% endif %}">
+      <label for="full_name">Full Name</label>
+      <input
+        type="text" id="full_name" name="full_name" autocomplete="name"
+        value="{{ values.full_name or '' }}" required
+      />
+      {% if errors.full_name %}<p class="field__error">{{ errors.full_name }}</p>{% endif %}
+    </div>
+
+    <div class="field {% if errors.email %}field--error{% endif %}">
+      <label for="email">Email</label>
+      <input
+        type="email" id="email" name="email" autocomplete="email"
+        value="{{ values.email or '' }}" required
+      />
+      {% if errors.email %}<p class="field__error">{{ errors.email }}</p>{% endif %}
+    </div>
+
+    <div class="field {% if errors.business_name %}field--error{% endif %}">
+      <label for="business_name">Business Name</label>
+      <input
+        type="text" id="business_name" name="business_name" autocomplete="organization"
+        value="{{ values.business_name or '' }}" required
+      />
+      {% if errors.business_name %}<p class="field__error">{{ errors.business_name }}</p>{% endif %}
+    </div>
+
+    <div class="field-row">
+      <div class="field {% if errors.entity_type %}field--error{% endif %}">
+        <label for="entity_type">Entity Type</label>
+        <select id="entity_type" name="entity_type" required>
+          <option value="" disabled {% if not values.entity_type %}selected{% endif %}>Select one</option>
+          {% for et in entity_types %}
+          <option value="{{ et }}" {% if values.entity_type == et %}selected{% endif %}>{{ et }}</option>
+          {% endfor %}
+        </select>
+        {% if errors.entity_type %}<p class="field__error">{{ errors.entity_type }}</p>{% endif %}
+      </div>
+
+      <div class="field {% if errors.state_of_formation %}field--error{% endif %}">
+        <label for="state_of_formation">State of Formation</label>
+        <input
+          type="text" id="state_of_formation" name="state_of_formation"
+          placeholder="e.g., Delaware, Ontario, Maharashtra"
+          value="{{ values.state_of_formation or '' }}" required
+        />
+        {% if errors.state_of_formation %}<p class="field__error">{{ errors.state_of_formation }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="field {% if errors.registered_agent_required %}field--error{% endif %}">
+      <span class="field__label-text">Registered Agent Required?</span>
+      <div class="segmented" role="radiogroup" aria-label="Registered Agent Required?">
+        <label class="segmented__option">
+          <input type="radio" name="registered_agent_required" value="Yes"
+            {% if values.registered_agent_required == "Yes" %}checked{% endif %} required />
+          <span>Yes</span>
+        </label>
+        <label class="segmented__option">
+          <input type="radio" name="registered_agent_required" value="No"
+            {% if values.registered_agent_required == "No" %}checked{% endif %} required />
+          <span>No</span>
+        </label>
+      </div>
+      {% if errors.registered_agent_required %}<p class="field__error">{{ errors.registered_agent_required }}</p>{% endif %}
+    </div>
+
+    <button type="submit" class="btn-primary" id="submit-btn">Submit Intake</button>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/validation.js"></script>
+{% endblock %}

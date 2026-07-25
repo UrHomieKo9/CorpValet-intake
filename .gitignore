@@ -1,0 +1,21 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime data (generated at request time, not source)
+corpvalet.db
+generated_docs/*.docx
+sent_emails/*.txt
+
+# Keep the folders themselves tracked
+!generated_docs/.gitkeep
+!sent_emails/.gitkeep
+
+# OS/editor cruft
+.DS_Store
+.vscode/

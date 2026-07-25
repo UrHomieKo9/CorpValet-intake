@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Intake Received — CorpValet{% endblock %}
+
+{% block content %}
+<div class="ledger-card ledger-card--success">
+  <div class="stamp" aria-hidden="true">
+    <span class="stamp__ring"></span>
+    <span class="stamp__text">RECEIVED</span>
+  </div>
+
+  <p class="eyebrow">Intake Confirmed</p>
+  <h1 class="ledger-card__title">Thanks, {{ data.full_name.split(' ')[0] }}.</h1>
+  <p class="ledger-card__lede">
+    Reference <strong>#{{ "%05d"|format(submission_id) }}</strong> was recorded
+    {{ submitted_at }} UTC.
+  </p>
+
+  <table class="summary-table">
+    <tbody>
+      <tr><th>Business Name</th><td>{{ data.business_name }}</td></tr>
+      <tr><th>Entity Type</th><td>{{ data.entity_type }}</td></tr>
+      <tr><th>State of Formation</th><td>{{ data.state_of_formation }}</td></tr>
+      <tr><th>Registered Agent Required</th><td>{{ data.registered_agent_required }}</td></tr>
+      <tr><th>Email</th><td>{{ data.email }}</td></tr>
+    </tbody>
+  </table>
+
+  <div class="status-strip">
+    <div class="status-strip__item status-strip__item--done">
+      <span class="status-dot"></span>
+      Saved to database
+    </div>
+    <div class="status-strip__item status-strip__item--done">
+      <span class="status-dot"></span>
+      Confirmation document generated
+    </div>
+    <div class="status-strip__item {% if email_result.sent %}status-strip__item--done{% else %}status-strip__item--simulated{% endif %}">
+      <span class="status-dot"></span>
+      {% if email_result.sent %}
+        Confirmation email sent
+      {% else %}
+        Confirmation email simulated (SMTP not configured)
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="action-row">
+    <a class="btn-primary" href="/download/{{ submission_id }}">Download Confirmation (.docx)</a>
+    <a class="btn-secondary" href="/">Submit another</a>
+    <a class="btn-secondary" href="/admin">View admin dashboard</a>
+  </div>
+
+  {% if email_result.simulated %}
+  <p class="hint-text">
+    No SMTP credentials were found, so the email was written to
+    <code>sent_emails/email_{{ submission_id }}.txt</code> instead of being sent live.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

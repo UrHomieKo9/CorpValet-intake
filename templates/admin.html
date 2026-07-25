@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — CorpValet{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <div class="dashboard__header">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1 class="dashboard__title">Submission Register</h1>
+    </div>
+    <div class="dashboard__count">
+      <span class="dashboard__count-num">{{ submissions|length }}</span>
+      <span class="dashboard__count-label">total{% if submissions|length != 1 %}s{% endif %}</span>
+    </div>
+  </div>
+
+  {% if submissions %}
+  <div class="table-wrap">
+    <table class="register-table">
+      <thead>
+        <tr>
+          <th>Ref</th>
+          <th>Business Name</th>
+          <th>Client Name</th>
+          <th>Entity Type</th>
+          <th>State</th>
+          <th>Submitted</th>
+          <th>Email</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in submissions %}
+        <tr>
+          <td class="mono">#{{ "%05d"|format(s.id) }}</td>
+          <td>{{ s.business_name }}</td>
+          <td>{{ s.full_name }}</td>
+          <td><span class="tag tag--{{ s.entity_type|lower }}">{{ s.entity_type }}</span></td>
+          <td>{{ s.state_of_formation }}</td>
+          <td class="mono">{{ s.submitted_at }}</td>
+          <td>
+            {% if s.email_status == "sent" %}
+              <span class="tag tag--sent">Sent</span>
+            {% else %}
+              <span class="tag tag--simulated">Simulated</span>
+            {% endif %}
+          </td>
+          <td><a href="/download/{{ s.id }}" class="table-link">Doc</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>No submissions yet.</p>
+    <a href="/" class="btn-primary">Go to intake form</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
